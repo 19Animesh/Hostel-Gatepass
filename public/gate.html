@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gate Scanner - Hostel Gatepass</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="app-topbar">
+    <div class="topbar-brand">Gate Scanner</div>
+    <div class="topbar-user">
+      <span id="topbar-gate-info" class="topbar-user-meta">Loading...</span>
+      <a href="/admin" class="btn btn-secondary btn-sm" id="back-to-admin-link">Admin Dashboard</a>
+      <button type="button" id="logout-btn" class="btn btn-secondary btn-sm">Logout</button>
+    </div>
+  </header>
+
+  <main class="gate-container">
+    <div class="gate-status-bar">
+      <div>
+        <strong>Connection:</strong>
+        <span id="network-status-text">Checking...</span>
+        <span class="text-muted" id="offline-cache-info"></span>
+      </div>
+      <div>
+        <button type="button" id="sync-offline-btn" class="btn btn-secondary btn-sm hidden">Sync Pending Exits (0)</button>
+        <button type="button" id="refresh-cache-btn" class="btn btn-secondary btn-sm">Update Offline Cache</button>
+      </div>
+    </div>
+
+    <div class="gate-grid">
+      <!-- Left: Scan / Verify Exit -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Scan Exit QR</h2>
+          <span class="badge badge-pending_otp" id="scan-status-badge">Idle</span>
+        </div>
+
+        <div class="form-group">
+          <label for="qr-token-input">QR Token (Scan or Paste)</label>
+          <input type="text" id="qr-token-input" class="form-control" placeholder="Focus here for scanner or paste token" autocomplete="off">
+          <div class="mt-1">
+            <button type="button" id="toggle-camera-btn" class="btn btn-secondary btn-sm">Start Camera Scan</button>
+            <label for="qr-file-input" class="btn btn-secondary btn-sm">Upload QR Image</label>
+            <input type="file" id="qr-file-input" accept="image/*" class="hidden">
+          </div>
+          <div id="camera-box" class="camera-box hidden">
+            <video id="camera-video" class="camera-video" playsinline></video>
+          </div>
+        </div>
+
+        <div class="or-divider">OR</div>
+
+        <div class="form-group">
+          <label for="manual-code-input">Manual Verification Code (Offline Fallback)</label>
+          <input type="text" id="manual-code-input" class="form-control" maxlength="6" placeholder="6-character code (e.g. A1B2C3)" autocomplete="off">
+          <div class="form-hint">Use this code if the QR cannot be scanned or if internet fails at the gate.</div>
+        </div>
+
+        <div id="scan-error" class="form-error hidden" role="alert"></div>
+
+        <button type="button" id="verify-exit-btn" class="btn btn-primary btn-lg btn-block mt-2">Verify &amp; Record Exit</button>
+      </section>
+
+      <!-- Right: Verification Result -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Student Verification</h2>
+        </div>
+
+        <div id="result-empty" class="empty-state">
+          Scan a student's exit QR or enter the manual fallback code to fetch details and record exit time.
+        </div>
+
+        <div id="result-card" class="hidden">
+          <div class="student-card-result">
+            <img id="res-photo" class="student-photo" src="/uploads/default-avatar.svg" alt="Student photo">
+            <div>
+              <h2 id="res-name">-</h2>
+              <div class="text-secondary mt-1" id="res-exit-recorded"></div>
+            </div>
+          </div>
+
+          <div class="details-grid">
+            <div>
+              <div class="detail-item-label">Roll Number</div>
+              <div class="detail-item-value" id="res-roll">-</div>
+            </div>
+            <div>
+              <div class="detail-item-label">Course</div>
+              <div class="detail-item-value" id="res-course">-</div>
+            </div>
+            <div>
+              <div class="detail-item-label">Hostel &amp; Room</div>
+              <div class="detail-item-value" id="res-hostel">-</div>
+            </div>
+            <div>
+              <div class="detail-item-label">Destination</div>
+              <div class="detail-item-value" id="res-destination">-</div>
+            </div>
+            <div>
+              <div class="detail-item-label">Date of Leave</div>
+              <div class="detail-item-value" id="res-leave-date">-</div>
+            </div>
+            <div>
+              <div class="detail-item-label">Return Date</div>
+              <div class="detail-item-value" id="res-return-date">-</div>
+            </div>
+          </div>
+
+          <div class="mt-2">
+            <div class="detail-item-label">Reason</div>
+            <div class="detail-item-value" id="res-reason">-</div>
+          </div>
+
+          <div class="mt-3">
+            <button type="button" id="clear-result-btn" class="btn btn-secondary btn-sm">Clear Result</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Bottom: Mark Student Returned -->
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Mark Student Returned</h2>
+        <button type="button" id="refresh-out-btn" class="btn btn-secondary btn-sm">Refresh</button>
+      </div>
+
+      <form id="id-return-form" class="toolbar">
+        <div class="toolbar-item">
+          <label for="id-card-roll-input">Scan Permanent ID Card (Roll Number)</label>
+          <input type="text" id="id-card-roll-input" class="form-control" placeholder="e.g. EC2024001" autocomplete="off">
+        </div>
+        <button type="submit" id="id-return-btn" class="btn btn-success">Record Return</button>
+      </form>
+
+      <div class="form-group">
+        <label for="out-search-input">Search Currently Out Students</label>
+        <input type="text" id="out-search-input" class="form-control" placeholder="Filter by roll number or name">
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Roll No</th>
+              <th>Hostel / Room</th>
+              <th>Left At</th>
+              <th>Expected Return</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="gate-out-body">
+            <tr><td colspan="6" class="empty-state">Loading currently out students...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/gate.js"></script>
+</body>
+</html>

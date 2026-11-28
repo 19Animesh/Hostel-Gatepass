@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Hostel Gatepass System</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <main class="login-wrapper">
+    <div class="login-card">
+      <a href="/" class="login-back-link">&larr; Back to Portal Selection</a>
+      <div class="login-header">
+        <h1>Hostel Gatepass System</h1>
+        <div class="login-institution">ABC Institute of Technology</div>
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="student" role="tab" aria-selected="true">Student</button>
+        <button type="button" class="tab-btn" data-tab="admin" role="tab" aria-selected="false">Admin / Gate</button>
+      </div>
+
+      <form id="login-form" novalidate>
+        <div class="form-group">
+          <label for="identifier" id="identifier-label">Roll Number</label>
+          <input type="text" id="identifier" class="form-control" autocomplete="username" placeholder="e.g. CS2024001" required>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" class="form-control" autocomplete="current-password" required>
+        </div>
+
+        <div id="login-error" class="form-error hidden" role="alert"></div>
+
+        <button type="submit" id="login-submit" class="btn btn-primary btn-block mt-2">Login</button>
+      </form>
+
+      <div class="login-footer">
+        Contact administration for account issues.
+      </div>
+    </div>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/login.js"></script>
+</body>
+</html>

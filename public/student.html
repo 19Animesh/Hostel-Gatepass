@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard - Hostel Gatepass</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="app-topbar">
+    <div class="topbar-brand">Hostel Gatepass</div>
+    <div class="topbar-user">
+      <span id="topbar-student-info" class="topbar-user-meta">Loading...</span>
+      <button type="button" id="logout-btn" class="btn btn-secondary btn-sm">Logout</button>
+    </div>
+  </header>
+
+  <div class="app-layout">
+    <nav class="app-sidebar" aria-label="Student Navigation">
+      <ul class="nav-list">
+        <li><button type="button" class="nav-item active" data-section="dashboard">Dashboard</button></li>
+        <li><button type="button" class="nav-item" data-section="new-request">New Request</button></li>
+        <li><button type="button" class="nav-item" data-section="my-requests">My Requests</button></li>
+      </ul>
+    </nav>
+
+    <main class="app-main">
+      <!-- Dashboard Section -->
+      <section id="section-dashboard">
+        <div class="panel">
+          <h1 id="welcome-heading">Welcome</h1>
+          <p id="student-meta" class="text-secondary mt-1"></p>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">Total Requests</div>
+            <div class="stat-value" id="stat-total">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Approved</div>
+            <div class="stat-value" id="stat-approved">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Pending</div>
+            <div class="stat-value" id="stat-pending">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Active (Out)</div>
+            <div class="stat-value" id="stat-active">0</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Recent Requests</h2>
+            <button type="button" class="btn btn-primary btn-sm" id="quick-new-request-btn">New Request</button>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Submitted</th>
+                  <th>Leave Date</th>
+                  <th>Return Date</th>
+                  <th>Destination</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="recent-requests-body">
+                <tr><td colspan="6" class="empty-state">Loading requests...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- New Request Section -->
+      <section id="section-new-request" class="hidden">
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Submit Leave Request</h2>
+          </div>
+
+          <form id="leave-request-form" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="req-name">Student Name</label>
+                <input type="text" id="req-name" class="form-control" readonly>
+              </div>
+              <div class="form-group">
+                <label for="req-roll">Roll Number</label>
+                <input type="text" id="req-roll" class="form-control" readonly>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="req-course">Course</label>
+                <input type="text" id="req-course" class="form-control" readonly>
+              </div>
+              <div class="form-group">
+                <label for="req-hostel-room">Hostel and Room Number</label>
+                <input type="text" id="req-hostel-room" class="form-control" readonly>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="req-reason">Reason for Leave</label>
+              <textarea id="req-reason" class="form-control" placeholder="State the purpose of your leave" required></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="req-destination">Destination</label>
+              <input type="text" id="req-destination" class="form-control" placeholder="City or address" required>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="req-leave-date">Date of Leave</label>
+                <input type="date" id="req-leave-date" class="form-control" required>
+              </div>
+              <div class="form-group">
+                <label for="req-return-date">Date of Return</label>
+                <input type="date" id="req-return-date" class="form-control" required>
+              </div>
+            </div>
+
+            <div class="info-banner" id="parent-otp-banner">
+              OTP will be sent to your parent's registered mobile number. This number was recorded at admission and cannot be edited here.
+            </div>
+
+            <div id="request-form-error" class="form-error hidden" role="alert"></div>
+
+            <button type="submit" id="submit-request-btn" class="btn btn-primary mt-2">Submit Request</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- My Requests Section -->
+      <section id="section-my-requests" class="hidden">
+        <div class="panel">
+          <div class="panel-header">
+            <h2>My Leave Requests</h2>
+            <button type="button" class="btn btn-secondary btn-sm" id="refresh-requests-btn">Refresh</button>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Submitted</th>
+                  <th>Leave Date</th>
+                  <th>Return Date</th>
+                  <th>Destination</th>
+                  <th>Reason</th>
+                  <th>Status</th>
+                  <th>Exit / Return Time</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="all-requests-body">
+                <tr><td colspan="8" class="empty-state">Loading requests...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- OTP Verification Modal -->
+  <div id="otp-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="otp-modal-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 id="otp-modal-title">Verify Parent Consent</h2>
+        <button type="button" class="modal-close" id="otp-modal-close" aria-label="Close">x</button>
+      </div>
+      <p id="otp-modal-desc" class="text-secondary">
+        A 6-digit OTP has been sent to your parent's registered mobile number. Ask your parent to share this OTP with you.
+      </p>
+      <p class="form-hint mt-1" id="otp-expiry-text">Valid for 5 minutes.</p>
+
+      <div class="otp-inputs" id="otp-digit-group">
+        <input type="text" inputmode="numeric" maxlength="1" class="otp-digit" aria-label="Digit 1">
+        <input type="text" inputmode="numeric" maxlength="1" class="otp-digit" aria-label="Digit 2">
+        <input type="text" inputmode="numeric" maxlength="1" class="otp-digit" aria-label="Digit 3">
+        <input type="text" inputmode="numeric" maxlength="1" class="otp-digit" aria-label="Digit 4">
+        <input type="text" inputmode="numeric" maxlength="1" class="otp-digit" aria-label="Digit 5">
+        <input type="text" inputmode="numeric" maxlength="1" class="otp-digit" aria-label="Digit 6">
+      </div>
+
+      <div class="text-secondary" id="otp-attempts-info">Attempts remaining: 5</div>
+      <div id="otp-error" class="form-error hidden" role="alert"></div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" id="resend-otp-btn">Resend OTP</button>
+        <button type="button" class="btn btn-primary" id="verify-otp-btn">Verify</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- QR Code Modal -->
+  <div id="qr-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="qr-modal-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 id="qr-modal-title">Exit Gatepass QR</h2>
+        <button type="button" class="modal-close" id="qr-modal-close" aria-label="Close">x</button>
+      </div>
+
+      <div id="qr-print-area" class="qr-container">
+        <img id="qr-image" class="qr-image" alt="Exit QR Code" src="">
+        <div>
+          <div class="manual-code-box" id="qr-manual-code">------</div>
+          <div class="form-hint">Fallback manual verification code (if internet fails at gate)</div>
+        </div>
+        <p class="mt-2" id="qr-expiry-countdown"></p>
+        <p class="text-secondary mt-1">Show this QR to the security guard at the gate. Valid for one scan only.</p>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" id="download-qr-btn">Download PNG</button>
+        <button type="button" class="btn btn-secondary" id="print-qr-btn">Print</button>
+        <button type="button" class="btn btn-primary" id="qr-done-btn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/student.js"></script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hostel Gatepass Portal - ABC Institute of Technology</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="landing-body">
+  <!-- Minimal Top Navigation -->
+  <header class="landing-nav">
+    <div class="landing-nav-inner">
+      <div class="landing-brand">
+        <span class="brand-badge">PORTAL</span>
+        <span class="brand-title">Hostel Gatepass System</span>
+      </div>
+      <div class="landing-meta">
+        ABC Institute of Technology
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Hero / Role Selection -->
+  <main class="landing-main">
+    <div class="landing-container">
+      <div class="landing-header">
+        <span class="portal-badge">DIGITAL CAMPUS ACCESS</span>
+        <h1 class="landing-title">Select Access Portal</h1>
+        <p class="landing-subtitle">Choose your designated role to enter the gatepass authentication gateway.</p>
+      </div>
+
+      <!-- Role Selection Cards Grid -->
+      <div class="roles-grid">
+        <!-- Student Card -->
+        <div class="role-card">
+          <div class="role-card-header">
+            <span class="role-chip role-chip-student">STUDENT PORTAL</span>
+            <span class="role-icon-box">STU</span>
+          </div>
+          <h2 class="role-card-title">Student Access</h2>
+          <p class="role-card-desc">
+            Submit leave requests, complete parent consent OTP verification, and generate your secure 1-hour exit QR code.
+          </p>
+          <ul class="role-features">
+            <li>Leave application submission</li>
+            <li>Parent consent OTP validation</li>
+            <li>Single-use digital exit QR generation</li>
+          </ul>
+          <a href="/login?role=student" class="btn btn-primary btn-block">Enter Student Portal &rarr;</a>
+        </div>
+
+        <!-- Warden / Administration Card -->
+        <div class="role-card">
+          <div class="role-card-header">
+            <span class="role-chip role-chip-admin">ADMINISTRATION</span>
+            <span class="role-icon-box">ADM</span>
+          </div>
+          <h2 class="role-card-title">Warden &amp; Admin</h2>
+          <p class="role-card-desc">
+            Review and approve leave requests, inspect live occupancy, monitor overdue alerts, and manage student admission registries.
+          </p>
+          <ul class="role-features">
+            <li>Request approvals and rejection handling</li>
+            <li>Real-time hostel occupancy tracking</li>
+            <li>Overdue automated return alerts</li>
+          </ul>
+          <a href="/login?role=admin" class="btn btn-secondary btn-block">Enter Admin Portal &rarr;</a>
+        </div>
+
+        <!-- Gate Security Card -->
+        <div class="role-card">
+          <div class="role-card-header">
+            <span class="role-chip role-chip-security">SECURITY</span>
+            <span class="role-icon-box">SEC</span>
+          </div>
+          <h2 class="role-card-title">Gate Security</h2>
+          <p class="role-card-desc">
+            Scan and verify student QR tokens at campus gates, record exit timestamps, and log return entries using permanent ID cards.
+          </p>
+          <ul class="role-features">
+            <li>Live camera or manual code verification</li>
+            <li>Offline gate fallback code caching</li>
+            <li>Permanent student ID re-entry logger</li>
+          </ul>
+          <a href="/login?role=security" class="btn btn-secondary btn-block">Enter Gate Scanner &rarr;</a>
+        </div>
+      </div>
+
+      <!-- Quick System Overview Bar -->
+      <div class="system-summary-strip">
+        <div class="summary-col">
+          <span class="summary-key">Security</span>
+          <span class="summary-val">Parent OTP Consent</span>
+        </div>
+        <div class="summary-col">
+          <span class="summary-key">Gatepass QR</span>
+          <span class="summary-val">1-Hour Single Use</span>
+        </div>
+        <div class="summary-col">
+          <span class="summary-key">Offline Support</span>
+          <span class="summary-val">Manual 6-Digit Code</span>
+        </div>
+        <div class="summary-col">
+          <span class="summary-key">Tracking</span>
+          <span class="summary-val">Return &amp; Overdue Logs</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="landing-footer">
+    <div class="landing-container landing-footer-inner">
+      <div>Hostel Gatepass Management System &bull; Campus Security &amp; Records Division</div>
+      <div>Need assistance? Contact the Chief Warden Office.</div>
+    </div>
+  </footer>
+</body>
+</html>
