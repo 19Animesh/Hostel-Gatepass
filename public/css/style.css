@@ -307,6 +307,25 @@ textarea.form-control {
   font-weight: 600;
   font-size: 16px;
   color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.topbar-logo,
+.brand-logo {
+  height: 30px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.login-logo {
+  height: 44px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+  margin-bottom: 10px;
 }
 
 .topbar-user {

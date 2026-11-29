@@ -21,11 +21,11 @@ async function seed() {
   const adminPassword = bcrypt.hashSync('admin123', 10);
 
   const students = [
-    ['Rahul Sharma', 'CS2024001', studentPassword, 'B.Tech CSE', 'Hostel A', '101', '9876543210'],
-    ['Priya Patel', 'CS2024002', studentPassword, 'B.Tech CSE', 'Hostel B', '205', '9876543211'],
-    ['Amit Kumar', 'EC2024001', studentPassword, 'B.Tech ECE', 'Hostel A', '302', '9876543212'],
-    ['Sneha Reddy', 'ME2024001', studentPassword, 'B.Tech ME', 'Hostel C', '108', '9876543213'],
-    ['Vikram Singh', 'CS2024003', studentPassword, 'B.Tech CSE', 'Hostel A', '415', '9876543214'],
+    ['Rahul Sharma', 'CS2024001', studentPassword, 'B.Tech CSE', 'Vardhaman Bhawan', '101', '9876543210'],
+    ['Priya Patel', 'CS2024002', studentPassword, 'B.Tech CSE', 'Gayan Bhawan', '205', '9876543211'],
+    ['Amit Kumar', 'EC2024001', studentPassword, 'B.Tech ECE', 'Vardhaman Bhawan', '302', '9876543212'],
+    ['Sneha Reddy', 'ME2024001', studentPassword, 'B.Tech ME', 'Gayan Bhawan', '108', '9876543213'],
+    ['Vikram Singh', 'CS2024003', studentPassword, 'B.Tech CSE', 'Vardhaman Bhawan', '415', '9876543214'],
   ];
 
   const insertStudent = db.prepare(`
