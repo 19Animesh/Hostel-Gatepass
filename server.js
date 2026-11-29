@@ -7,11 +7,13 @@ const { initDatabase } = require('./database');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-// Ensure directories exist
-const uploadsDir = path.join(__dirname, 'uploads');
+// On Vercel the FS is read-only except /tmp. Use /tmp for uploads in production.
+const IS_VERCEL = !!process.env.VERCEL;
+const uploadsDir = IS_VERCEL ? '/tmp/uploads' : path.join(__dirname, 'uploads');
 const publicDir = path.join(__dirname, 'public');
+
+// Ensure uploads dir exists (safe on both local and Vercel /tmp)
 if (!fs.existsSync(uploadsDir)) fs.mkdirSync(uploadsDir, { recursive: true });
-if (!fs.existsSync(publicDir)) fs.mkdirSync(publicDir, { recursive: true });
 
 // Create a default avatar SVG placeholder
 const defaultAvatarPath = path.join(uploadsDir, 'default-avatar.svg');
@@ -91,20 +93,22 @@ app.use((err, req, res, next) => {
   res.status(500).json({ error: 'Internal server error.' });
 });
 
-// Initialize database then start server
+// Initialize database then start server (only when run directly, not on Vercel import)
 initDatabase().then(() => {
-  app.listen(PORT, () => {
-    console.log(`\n========================================`);
-    console.log(`  Hostel Gatepass System`);
-    console.log(`  Server running on http://localhost:${PORT}`);
-    console.log(`========================================`);
-    console.log(`  Pages:`);
-    console.log(`    Login:    http://localhost:${PORT}/login`);
-    console.log(`    Student:  http://localhost:${PORT}/student`);
-    console.log(`    Admin:    http://localhost:${PORT}/admin`);
-    console.log(`    Gate:     http://localhost:${PORT}/gate`);
-    console.log(`========================================\n`);
-  });
+  if (require.main === module) {
+    app.listen(PORT, () => {
+      console.log(`\n========================================`);
+      console.log(`  Hostel Gatepass System`);
+      console.log(`  Server running on http://localhost:${PORT}`);
+      console.log(`========================================`);
+      console.log(`  Pages:`);
+      console.log(`    Login:    http://localhost:${PORT}/login`);
+      console.log(`    Student:  http://localhost:${PORT}/student`);
+      console.log(`    Admin:    http://localhost:${PORT}/admin`);
+      console.log(`    Gate:     http://localhost:${PORT}/gate`);
+      console.log(`========================================\n`);
+    });
+  }
 }).catch(err => {
   console.error('Failed to initialize database:', err);
   process.exit(1);

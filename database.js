@@ -2,7 +2,12 @@ const initSqlJs = require('sql.js');
 const fs = require('fs');
 const path = require('path');
 
-const DB_PATH = path.join(__dirname, 'gatepass.db');
+// On Vercel the filesystem is read-only except /tmp (ephemeral between cold starts).
+// Locally we keep the DB next to the project for persistence.
+const IS_VERCEL = !!process.env.VERCEL;
+const DB_PATH = IS_VERCEL
+  ? '/tmp/gatepass.db'
+  : path.join(__dirname, 'gatepass.db');
 
 let _db = null;
 let _ready = null;
