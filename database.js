@@ -1,6 +1,7 @@
 const initSqlJs = require('sql.js');
 const fs = require('fs');
 const path = require('path');
+const bcrypt = require('bcryptjs');
 
 // On Vercel the filesystem is read-only except /tmp (ephemeral between cold starts).
 // Locally we keep the DB next to the project for persistence.
@@ -133,7 +134,11 @@ class DatabaseWrapper {
 async function initDatabase() {
   if (_db) return _db;
 
-  const SQL = await initSqlJs();
+  const SQL = await initSqlJs({
+    // On Vercel (and other serverless envs) the WASM file must be explicitly located.
+    // This resolves it from the bundled node_modules regardless of CWD.
+    locateFile: file => path.join(__dirname, 'node_modules', 'sql.js', 'dist', file)
+  });
 
   let sqlDb;
   if (fs.existsSync(DB_PATH)) {
@@ -229,6 +234,30 @@ async function initDatabase() {
 
   wrapper.save();
   _db = wrapper;
+
+  // Auto-seed default accounts if the admins table is empty.
+  // On Vercel the /tmp DB is fresh on every cold start, so this ensures
+  // the app is always usable without running seed.js manually.
+  const adminCount = wrapper.prepare('SELECT COUNT(*) as c FROM admins').get();
+  if (!adminCount || adminCount.c === 0) {
+    const adminPassword = bcrypt.hashSync('admin123', 10);
+    const studentPassword = bcrypt.hashSync('pass123', 10);
+
+    wrapper.prepare(`INSERT OR IGNORE INTO admins (username, password_hash, name, role) VALUES (?, ?, ?, ?)`)
+      .run('admin', adminPassword, 'Dr. Rajesh Kumar', 'chief_warden');
+    wrapper.prepare(`INSERT OR IGNORE INTO admins (username, password_hash, name, role) VALUES (?, ?, ?, ?)`)
+      .run('warden1', adminPassword, 'Mr. Suresh Verma', 'warden');
+    wrapper.prepare(`INSERT OR IGNORE INTO admins (username, password_hash, name, role) VALUES (?, ?, ?, ?)`)
+      .run('guard1', adminPassword, 'Ramesh', 'security');
+
+    wrapper.prepare(`INSERT OR IGNORE INTO students (name, roll_number, password_hash, course, hostel, room_number, parent_mobile) VALUES (?, ?, ?, ?, ?, ?, ?)`)
+      .run('Rahul Sharma', 'CS2024001', studentPassword, 'B.Tech CSE', 'Vardhaman Bhawan', '101', '9876543210');
+    wrapper.prepare(`INSERT OR IGNORE INTO students (name, roll_number, password_hash, course, hostel, room_number, parent_mobile) VALUES (?, ?, ?, ?, ?, ?, ?)`)
+      .run('Priya Patel', 'CS2024002', studentPassword, 'B.Tech CSE', 'Gayan Bhawan', '205', '9876543211');
+
+    console.log('[DB] Auto-seeded default admin and student accounts.');
+  }
+
   return wrapper;
 }
 
