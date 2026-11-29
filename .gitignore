@@ -1,5 +1,10 @@
 node_modules/
-
-gatepass.db 
-
+gatepass.db
+*.db
+*.db-*
 uploads/
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db
